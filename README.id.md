@@ -595,7 +595,7 @@ Overlay opt-in menjalankan image `ghidra-headless-rest` yang dipin digest pada j
 `internal: true` yang terisolasi (tanpa port host, tanpa egress keluar, `read_only`, `cap_drop: ALL`,
 `no-new-privileges`, `pids_limit`/`mem_limit`/`cpus`) dan menempelkan `artex` ke `default` dan
 `ghidra-internal` (`ARTEX_GHIDRA_URL=http://ghidra:9090`). Tanpa overlay tidak ada yang berubah dan
-tool melaporkan bahwa layanan belum dikonfigurasi. Lihat [`docs/ghidra.md`](docs/ghidra.md) untuk
+agent tidak diberi tool ini. Lihat [`docs/ghidra.md`](docs/ghidra.md) untuk
 trust boundary, daftar tool, penggunaan resource dan troubleshooting.
 
 ### Opsi 3: binary siap pakai (Releases)
@@ -630,7 +630,7 @@ memeriksa versi Node di awal.
 
 ```bash
 cd web && npm ci && npm run build:static && cd ..
-cp -r web/out server/webui/dist
+rm -rf server/webui/dist && mkdir -p server/webui && cp -r web/out server/webui/dist
 CGO_ENABLED=0 go build -tags embedui -o artex ./cmd/artex
 ./start.sh
 ```
@@ -1132,7 +1132,7 @@ cp -r <extracted dir>/skills ./ && cp <extracted dir>/artex ./
 ```bash
 git pull
 cd web && npm ci && npm run build:static && cd ..
-cp -r web/out server/webui/dist
+rm -rf server/webui/dist && mkdir -p server/webui && cp -r web/out server/webui/dist
 CGO_ENABLED=0 go build -tags embedui -o artex ./cmd/artex
 # restart ./start.sh
 ```
